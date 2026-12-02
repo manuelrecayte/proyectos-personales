@@ -76,27 +76,26 @@
 
         .subtitle {
             color: var(--accent);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 600;
-            margin-bottom: 1rem;
+            margin-bottom: 0.9rem;
         }
 
         .contact-info {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.6rem 1.2rem;
             font-size: 0.95rem;
         }
 
         .contact-info a, .contact-info span {
             color: var(--text);
             text-decoration: none;
-            display: flex;
-            align-items: center;
         }
 
         .contact-info a:hover {
             color: var(--accent);
+            text-decoration: underline;
         }
 
         section {
@@ -105,7 +104,7 @@
 
         h2 {
             color: var(--primary);
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             border-bottom: 2px solid var(--accent);
             display: inline-block;
             padding-bottom: 0.2rem;
@@ -115,7 +114,7 @@
         }
 
         p {
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.6rem;
         }
 
         .item {
@@ -125,6 +124,8 @@
         .item-header {
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
             font-weight: bold;
             color: var(--primary);
         }
@@ -132,35 +133,37 @@
         .item-sub {
             color: var(--accent);
             font-size: 0.95rem;
+            font-weight: 500;
             margin-bottom: 0.4rem;
         }
 
         ul {
-            list-style-type: square;
-            margin-left: 1.2rem;
+            list-style-type: disc;
+            margin-left: 1.3rem;
         }
 
         li {
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.35rem;
         }
 
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
+        .skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
         }
 
-        .skill-card {
+        .skill-row {
             background: var(--bg);
-            padding: 0.8rem 1rem;
+            padding: 0.75rem 1rem;
             border-radius: 6px;
             border: 1px solid var(--border);
         }
 
-        .projects-grid {
+        .projects-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 1.2rem;
+            margin-top: 0.8rem;
         }
 
         .project-card {
@@ -168,21 +171,21 @@
             border-radius: 8px;
             padding: 1.2rem;
             background: var(--bg);
-            transition: transform 0.2s;
         }
 
         .project-card h3 {
             color: var(--primary);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             margin-bottom: 0.5rem;
         }
 
         .project-link {
             display: inline-block;
-            margin-top: 0.8rem;
+            margin-top: 0.6rem;
             color: var(--accent);
             font-weight: 600;
             text-decoration: none;
+            font-size: 0.92rem;
         }
 
         .project-link:hover {
@@ -204,7 +207,6 @@
             cursor: pointer;
         }
 
-        /* Estilos para guardar en PDF mediante Ctrl+P */
         @media print {
             body {
                 background: white;
@@ -219,7 +221,7 @@
             .btn-print, .lang-switch {
                 display: none;
             }
-            .project-card {
+            .project-card, .skill-row {
                 background: white;
                 border: 1px solid #ccc;
             }
@@ -230,24 +232,23 @@
 
 <div class="container">
     <div class="lang-switch">
-        <a href="./en/index.html">🌐 English</a>
+        <a href="./en/index.html">English</a>
     </div>
 
     <header>
         <h1>Manuel Recayte</h1>
-        <div class="subtitle">Estudiante de Licenciatura en Estadística</div>
+        <div class="subtitle">Montevideo, Uruguay | +598 95 100 155 | manuelrecayte@gmail.com | github.com/manuelrecayte</div>
         <div class="contact-info">
-            <span>📍 Montevideo, Uruguay</span>
-            <span>📞 (597) 95100155</span>
-            <a href="mailto:manuelrecayte@gmail.com">✉️ manuelrecayte@gmail.com</a>
-            <a href="https://github.com/manuelrecayte" target="_blank">🌐 github.com/manuelrecayte</a>
+            <a href="mailto:manuelrecayte@gmail.com">manuelrecayte@gmail.com</a>
+            <span>|</span>
+            <a href="https://github.com/manuelrecayte" target="_blank" rel="noopener noreferrer">github.com/manuelrecayte</a>
         </div>
     </header>
 
     <section>
         <h2>Perfil Profesional</h2>
         <p>
-            Estudiante de tercer año de la Licenciatura en Estadística con sólidas bases analíticas, de programación y modelado estadístico (descriptivo y predictivo). Cuento con experiencia académica en la docencia de matemáticas y práctica laboral en atención al público y gestión de sistemas de información dentro del sector público. Me caracterizo por un enfoque proactivo, alto compromiso y excelente capacidad de trabajo en equipo.
+            Estudiante de tercer año de la Licenciatura en Estadística en la Universidad de la República (UDELAR), con bases sólidas en análisis cuantitativo, programación y modelado estadístico descriptivo y predictivo. Cuenta con experiencia docente universitaria en matemática y práctica en atención al público, gestión administrativa y manejo de sistemas de información en el sector público. Perfil proactivo, comprometido y orientado al trabajo en equipo.
         </p>
         <p><strong>Disponibilidad:</strong> Full Time</p>
     </section>
@@ -256,76 +257,75 @@
         <h2>Formación Académica</h2>
         <div class="item">
             <div class="item-header">
-                <span>Licenciatura en Estadística</span>
-                <span>2024 — Presente</span>
+                <span>Licenciatura en Estadística (3.er Año)</span>
+                <span>2024 – Presente</span>
             </div>
-            <div class="item-sub">Universidad de la República (UDELAR) — 3.ᵉʳ Año</div>
+            <div class="item-sub">Universidad de la República (UDELAR) | Montevideo, Uruguay</div>
         </div>
     </section>
 
     <section>
         <h2>Experiencia Laboral</h2>
-        
+
         <div class="item">
             <div class="item-header">
                 <span>Tutor entre Pares</span>
+                <span>Montevideo, Uruguay</span>
             </div>
-            <div class="item-sub">UDELAR</div>
+            <div class="item-sub">Universidad de la República (UDELAR)</div>
             <ul>
-                <li>Dictado de clases prácticas para asignaturas del área de matemática.</li>
-                <li>Acompañamiento pedagógico y resolución de dudas técnicas para estudiantes universitarios.</li>
+                <li>Dicté clases prácticas de apoyo para asignaturas del área de matemática.</li>
+                <li>Brindé acompañamiento pedagógico y resolví consultas técnicas de estudiantes universitarios.</li>
             </ul>
         </div>
 
         <div class="item">
             <div class="item-header">
                 <span>Pasante en Gestión de Relacionamiento Fiscal</span>
+                <span>Montevideo, Uruguay</span>
             </div>
             <div class="item-sub">Servicio de Gestión de Contribuyentes — Intendencia de Montevideo (UDELAR)</div>
             <ul>
-                <li>Atención al público y resolución de consultas sobre tasas, tributos y convenios de pago.</li>
-                <li>Manejo de sistemas informáticos municipales, certificados (CUM, CUD, Gravámenes) y Sistema Electrónico de Expedientes.</li>
-                <li>Redacción de notas administrativas y asesoramiento sobre juicios o clearing de informes.</li>
+                <li>Atendí al público y resolví consultas sobre tasas municipales, tributos y convenios de pago.</li>
+                <li>Operé sistemas informáticos municipales, emisión de certificados (CUM, CUD, Gravámenes) y el Sistema Electrónico de Expedientes.</li>
+                <li>Redacté notas administrativas y orienté a contribuyentes sobre gestiones vinculadas a juicios o clearing de informes.</li>
             </ul>
         </div>
     </section>
 
     <section>
         <h2>Habilidades Técnicas e Idiomas</h2>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <strong>Lenguajes de Programación:</strong>
-                <p>R, Python, Pascal</p>
+        <div class="skills-list">
+            <div class="skill-row">
+                <strong>Lenguajes de Programación:</strong> R, Python, Pascal
             </div>
-            <div class="skill-card">
-                <strong>Bases de Datos & Herramientas:</strong>
-                <p>SQL, Microsoft Excel</p>
+            <div class="skill-row">
+                <strong>Bases de Datos y Herramientas:</strong> SQL, Microsoft Excel, RMarkdown
             </div>
-            <div class="skill-card">
-                <strong>Idiomas:</strong>
-                <p>Inglés B2 (Cambridge English) — Preparando nivel C2</p>
+            <div class="skill-row">
+                <strong>Idiomas:</strong> Español (Nativo); Inglés B2 (Cambridge English) — Preparando nivel C2
             </div>
         </div>
     </section>
 
     <section>
-        <h2>Proyectos Personales & Trabajos</h2>
-        <p>Puedes explorar el código fuente e implementación de mis proyectos directamente en mi repositorio:</p>
-        <div class="projects-grid">
+        <h2>Proyectos</h2>
+        <p>Código fuente e implementación disponibles en github.com/manuelrecayte:</p>
+        <div class="projects-list">
             <div class="project-card">
-                <h3>Proyecto Muestreo</h3>
-                <p>Análisis y diseños muestrales (Bernoulli, Estratificado, Dos Etapas) implementados en R y RMarkdown.</p>
-                <a href="https://github.com/manuelrecayte/proyectos-personales/tree/main/proyecto-muestreo" target="_blank" class="project-link">Ver repositorio en GitHub →</a>
+                <h3>Proyecto de Muestreo Estadístico</h3>
+                <p>Implementé análisis y diseños muestrales (muestreo de Bernoulli, muestreo estratificado y muestreo en dos etapas) en R y RMarkdown.</p>
+                <a href="https://github.com/manuelrecayte/proyectos-personales/tree/main/proyecto-muestreo" target="_blank" rel="noopener noreferrer" class="project-link">Ver repositorio en GitHub</a>
             </div>
             <div class="project-card">
-                <h3>Proyecto Modelado</h3>
-                <p>Modelos predictivos y análisis estadístico aplicados a conjuntos de datos de estudio.</p>
-                <a href="https://github.com/manuelrecayte/proyectos-personales/tree/main/proyecto-modelado" target="_blank" class="project-link">Ver repositorio en GitHub →</a>
+                <h3>Proyecto de Modelado Estadístico y Predictivo</h3>
+                <p>Desarrollé modelos predictivos y análisis estadístico aplicados a conjuntos de datos de estudio.</p>
+                <a href="https://github.com/manuelrecayte/proyectos-personales/tree/main/proyecto-modelado" target="_blank" rel="noopener noreferrer" class="project-link">Ver repositorio en GitHub</a>
             </div>
         </div>
     </section>
 
-    <button class="btn-print" onclick="window.print()">📄 Guardar como PDF / Imprimir</button>
+    <button class="btn-print" onclick="window.print()">Guardar como PDF / Imprimir</button>
 </div>
 
 </body>
