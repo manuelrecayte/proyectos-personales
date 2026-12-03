@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manuel Recayte - CV & Portafolio</title>
+    <title id="page-title">Manuel Recayte - CV & Portafolio</title>
     <style>
         :root {
             --primary: #1e293b;
@@ -43,28 +43,30 @@
             position: absolute;
             top: 1.5rem;
             right: 2.5rem;
-            font-weight: 600;
         }
 
-        .lang-switch a {
+        .lang-btn {
+            background: transparent;
             color: var(--accent);
-            text-decoration: none;
+            font-weight: 600;
             border: 1px solid var(--accent);
-            padding: 0.3rem 0.8rem;
+            padding: 0.3rem 0.85rem;
             border-radius: 20px;
             font-size: 0.85rem;
+            cursor: pointer;
             transition: all 0.2s;
         }
 
-        .lang-switch a:hover {
+        .lang-btn:hover {
             background: var(--accent);
-            color: white;
+            color: #ffffff;
         }
 
         header {
             border-bottom: 2px solid var(--border);
             padding-bottom: 1.5rem;
             margin-bottom: 2rem;
+            padding-right: 5.5rem;
         }
 
         h1 {
@@ -197,7 +199,7 @@
             width: 100%;
             text-align: center;
             background: var(--accent);
-            color: white;
+            color: #ffffff;
             padding: 0.8rem;
             border-radius: 6px;
             text-decoration: none;
@@ -209,7 +211,7 @@
 
         @media print {
             body {
-                background: white;
+                background: #ffffff;
                 padding: 0;
             }
             .container {
@@ -218,11 +220,14 @@
                 padding: 0;
                 max-width: 100%;
             }
+            header {
+                padding-right: 0;
+            }
             .btn-print, .lang-switch {
                 display: none;
             }
             .project-card, .skill-row {
-                background: white;
+                background: #ffffff;
                 border: 1px solid #ccc;
             }
         }
@@ -232,7 +237,7 @@
 
 <div class="container">
     <div class="lang-switch">
-        <a href="./en/index.html">English</a>
+        <button type="button" class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">English</button>
     </div>
 
     <header>
@@ -246,55 +251,253 @@
     </header>
 
     <section>
-        <h2>Perfil Profesional</h2>
-        <p>
+        <h2 id="sec-summary-title">Perfil Profesional</h2>
+        <p id="summary-text">
             Estudiante de tercer año de la Licenciatura en Estadística en la Universidad de la República (UDELAR), con bases sólidas en análisis cuantitativo, programación y modelado estadístico descriptivo y predictivo. Cuenta con experiencia docente universitaria en matemática y práctica en atención al público, gestión administrativa y manejo de sistemas de información en el sector público. Perfil proactivo, comprometido y orientado al trabajo en equipo.
         </p>
-        <p><strong>Disponibilidad:</strong> Full Time</p>
+        <p><strong id="availability-label">Disponibilidad:</strong> <span id="availability-val">Full Time</span></p>
     </section>
 
     <section>
-        <h2>Formación Académica</h2>
+        <h2 id="sec-edu-title">Formación Académica</h2>
         <div class="item">
             <div class="item-header">
-                <span>Licenciatura en Estadística (3.er Año)</span>
-                <span>2024 – Presente</span>
+                <span id="edu-degree">Licenciatura en Estadística (3.er Año)</span>
+                <span id="edu-period">2024 – Presente</span>
             </div>
-            <div class="item-sub">Universidad de la República (UDELAR) | Montevideo, Uruguay</div>
+            <div class="item-sub" id="edu-inst">Universidad de la República (UDELAR) | Montevideo, Uruguay</div>
         </div>
     </section>
 
     <section>
-        <h2>Formación Complementaria</h2>
+        <h2 id="sec-training-title">Formación Complementaria</h2>
         <div class="item">
             <div class="item-header">
-                <span>Participante — Escuela de Primavera en Deep Learning</span>
-                <span>Noviembre 2026</span>
+                <span id="training-role">Participante — Escuela de Primavera en Deep Learning</span>
+                <span id="training-date">Noviembre 2026</span>
             </div>
-            <div class="item-sub">Universidad de Buenos Aires (UBA) | Buenos Aires, Argentina</div>
+            <div class="item-sub" id="training-inst">Universidad de Buenos Aires (UBA) | Buenos Aires, Argentina</div>
             <ul>
-                <li>Participé en instancias académicas y formativas sobre fundamentos y aplicaciones de Deep Learning, redes neuronales y modelado predictivo.</li>
+                <li id="training-b1">Participé en instancias académicas y formativas sobre fundamentos y aplicaciones de Deep Learning, redes neuronales y modelado predictivo.</li>
             </ul>
         </div>
     </section>
 
     <section>
-        <h2>Experiencia Laboral</h2>
+        <h2 id="sec-exp-title">Experiencia Laboral</h2>
 
         <div class="item">
             <div class="item-header">
-                <span>Tutor entre Pares</span>
-                <span>Montevideo, Uruguay</span>
+                <span id="exp1-role">Tutor entre Pares</span>
+                <span id="exp1-loc">Montevideo, Uruguay</span>
             </div>
-            <div class="item-sub">Universidad de la República (UDELAR)</div>
+            <div class="item-sub" id="exp1-org">Universidad de la República (UDELAR)</div>
             <ul>
-                <li>Dicté clases prácticas de apoyo para asignaturas del área de matemática.</li>
-                <li>Brindé acompañamiento pedagógico y resolví consultas técnicas de estudiantes universitarios.</li>
+                <li id="exp1-b1">Dicté clases prácticas de apoyo para asignaturas del área de matemática.</li>
+                <li id="exp1-b2">Brindé acompañamiento pedagógico y resolví consultas técnicas de estudiantes universitarios.</li>
             </ul>
         </div>
 
         <div class="item">
             <div class="item-header">
-                <span>Pasante en Gestión de Relacionamiento Fiscal</span>
-                <span>Montevideo, Uruguay</span>
+                <span id="exp2-role">Pasante en Gestión de Relacionamiento Fiscal</span>
+                <span id="exp2-loc">Montevideo, Uruguay</span>
             </div>
+            <div class="item-sub" id="exp2-org">Servicio de Gestión de Contribuyentes — Intendencia de Montevideo (UDELAR)</div>
+            <ul>
+                <li id="exp2-b1">Atendí al público y resolví consultas sobre tasas municipales, tributos y convenios de pago.</li>
+                <li id="exp2-b2">Operé sistemas informáticos municipales, emisión de certificados (CUM, CUD, Gravámenes) y el Sistema Electrónico de Expedientes.</li>
+                <li id="exp2-b3">Redacté notas administrativas y orienté a contribuyentes sobre gestiones vinculadas a juicios o clearing de informes.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2 id="sec-skills-title">Habilidades Técnicas e Idiomas</h2>
+        <div class="skills-list">
+            <div class="skill-row">
+                <strong id="skill1-label">Lenguajes de Programación:</strong> <span id="skill1-val">R, Python, Pascal</span>
+            </div>
+            <div class="skill-row">
+                <strong id="skill2-label">Bases de Datos y Herramientas:</strong> <span id="skill2-val">SQL, Microsoft Excel, RMarkdown</span>
+            </div>
+            <div class="skill-row">
+                <strong id="skill3-label">Idiomas:</strong> <span id="skill3-val">Español (Nativo); Inglés B2 (Cambridge English) — Preparando nivel C2</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 id="sec-projects-title">Proyectos</h2>
+        <p id="projects-intro">Código fuente e implementación disponibles en github.com/manuelrecayte:</p>
+        <div class="projects-list">
+            <div class="project-card">
+                <h3 id="proj1-title">Proyecto de Muestreo Estadístico</h3>
+                <p id="proj1-desc">Implementé análisis y diseños muestrales (muestreo de Bernoulli, muestreo estratificado y muestreo en dos etapas) en R y RMarkdown.</p>
+                <a href="https://github.com/manuelrecayte/proyectos-personales/tree/main/proyecto-muestreo" target="_blank" rel="noopener noreferrer" class="project-link" id="proj1-link">Ver repositorio en GitHub</a>
+            </div>
+            <div class="project-card">
+                <h3 id="proj2-title">Proyecto de Modelado Estadístico y Predictivo</h3>
+                <p id="proj2-desc">Desarrollé modelos predictivos y análisis estadístico aplicados a conjuntos de datos de estudio.</p>
+                <a href="https://github.com/manuelrecayte/proyectos-personales/tree/main/proyecto-modelado" target="_blank" rel="noopener noreferrer" class="project-link" id="proj2-link">Ver repositorio en GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <button type="button" class="btn-print" id="btn-print" onclick="window.print()">Guardar como PDF / Imprimir</button>
+</div>
+
+<script>
+    const translations = {
+        en: {
+            htmlLang: "en",
+            pageTitle: "Manuel Recayte - CV & Portfolio",
+            toggleBtn: "Español",
+            secSummaryTitle: "Professional Summary",
+            summaryText: "Third-year Bachelor of Science student in Statistics at Universidad de la República (UDELAR), with strong foundations in quantitative analysis, programming, and descriptive and predictive statistical modeling. Experienced in university mathematics tutoring as well as public-facing service, administrative workflows, and information systems management in the public sector. Proactive, detail-oriented, and collaborative team player.",
+            availabilityLabel: "Availability:",
+            availabilityVal: "Full Time",
+            secEduTitle: "Education",
+            eduDegree: "B.Sc. in Statistics (3rd Year)",
+            eduPeriod: "2024 – Present",
+            eduInst: "Universidad de la República (UDELAR) | Montevideo, Uruguay",
+            secTrainingTitle: "Additional Training",
+            trainingRole: "Participant — Spring School in Deep Learning",
+            trainingDate: "November 2026",
+            trainingInst: "University of Buenos Aires (UBA) | Buenos Aires, Argentina",
+            trainingB1: "Participated in academic and technical sessions on Deep Learning fundamentals, neural networks, and predictive modeling applications.",
+            secExpTitle: "Work Experience",
+            exp1Role: "Peer Tutor",
+            exp1Loc: "Montevideo, Uruguay",
+            exp1Org: "Universidad de la República (UDELAR)",
+            exp1B1: "Led practical review sessions for mathematics coursework.",
+            exp1B2: "Provided academic guidance and resolved technical questions for university students.",
+            exp2Role: "Taxpayer Relations Management Intern",
+            exp2Loc: "Montevideo, Uruguay",
+            exp2Org: "Taxpayer Management Service — Intendencia de Montevideo (UDELAR)",
+            exp2B1: "Handled public inquiries and resolved questions regarding municipal fees, taxes, and payment plans.",
+            exp2B2: "Operated municipal information systems, certificate issuance (CUM, CUD, Gravámenes), and the Electronic Case File System (Sistema Electrónico de Expedientes).",
+            exp2B3: "Drafted administrative memos and guided taxpayers regarding legal proceedings or credit bureau records.",
+            secSkillsTitle: "Technical Skills and Languages",
+            skill1Label: "Programming Languages:",
+            skill1Val: "R, Python, Pascal",
+            skill2Label: "Databases and Tools:",
+            skill2Val: "SQL, Microsoft Excel, RMarkdown",
+            skill3Label: "Languages:",
+            skill3Val: "Spanish (Native); English B2 (Cambridge English) — Preparing for C2 level",
+            secProjectsTitle: "Projects",
+            projectsIntro: "Source code and implementations available at github.com/manuelrecayte:",
+            proj1Title: "Statistical Sampling Project",
+            proj1Desc: "Implemented sampling designs and analysis (Bernoulli sampling, stratified sampling, and two-stage sampling) using R and RMarkdown.",
+            proj1Link: "View repository on GitHub",
+            proj2Title: "Statistical and Predictive Modeling Project",
+            proj2Desc: "Built predictive models and performed statistical analysis on study datasets.",
+            proj2Link: "View repository on GitHub",
+            btnPrint: "Save as PDF / Print"
+        }
+    };
+
+    const spanishDefaults = {
+        htmlLang: "es",
+        pageTitle: "Manuel Recayte - CV & Portafolio",
+        toggleBtn: "English",
+        secSummaryTitle: "Perfil Profesional",
+        summaryText: document.getElementById("summary-text").textContent.trim(),
+        availabilityLabel: "Disponibilidad:",
+        availabilityVal: "Full Time",
+        secEduTitle: "Formación Académica",
+        eduDegree: "Licenciatura en Estadística (3.er Año)",
+        eduPeriod: "2024 – Presente",
+        eduInst: "Universidad de la República (UDELAR) | Montevideo, Uruguay",
+        secTrainingTitle: "Formación Complementaria",
+        trainingRole: "Participante — Escuela de Primavera en Deep Learning",
+        trainingDate: "Noviembre 2026",
+        trainingInst: "Universidad de Buenos Aires (UBA) | Buenos Aires, Argentina",
+        trainingB1: document.getElementById("training-b1").textContent.trim(),
+        secExpTitle: "Experiencia Laboral",
+        exp1Role: "Tutor entre Pares",
+        exp1Loc: "Montevideo, Uruguay",
+        exp1Org: "Universidad de la República (UDELAR)",
+        exp1B1: document.getElementById("exp1-b1").textContent.trim(),
+        exp1B2: document.getElementById("exp1-b2").textContent.trim(),
+        exp2Role: "Pasante en Gestión de Relacionamiento Fiscal",
+        exp2Loc: "Montevideo, Uruguay",
+        exp2Org: "Servicio de Gestión de Contribuyentes — Intendencia de Montevideo (UDELAR)",
+        exp2B1: document.getElementById("exp2-b1").textContent.trim(),
+        exp2B2: document.getElementById("exp2-b2").textContent.trim(),
+        exp2B3: document.getElementById("exp2-b3").textContent.trim(),
+        secSkillsTitle: "Habilidades Técnicas e Idiomas",
+        skill1Label: "Lenguajes de Programación:",
+        skill1Val: "R, Python, Pascal",
+        skill2Label: "Bases de Datos y Herramientas:",
+        skill2Val: "SQL, Microsoft Excel, RMarkdown",
+        skill3Label: "Idiomas:",
+        skill3Val: "Español (Nativo); Inglés B2 (Cambridge English) — Preparando nivel C2",
+        secProjectsTitle: "Proyectos",
+        projectsIntro: "Código fuente e implementación disponibles en github.com/manuelrecayte:",
+        proj1Title: "Proyecto de Muestreo Estadístico",
+        proj1Desc: document.getElementById("proj1-desc").textContent.trim(),
+        proj1Link: "Ver repositorio en GitHub",
+        proj2Title: "Proyecto de Modelado Estadístico y Predictivo",
+        proj2Desc: document.getElementById("proj2-desc").textContent.trim(),
+        proj2Link: "Ver repositorio en GitHub",
+        btnPrint: "Guardar como PDF / Imprimir"
+    };
+
+    let currentLang = "es";
+
+    function applyTexts(dict) {
+        document.documentElement.lang = dict.htmlLang;
+        document.getElementById("page-title").textContent = dict.pageTitle;
+        document.getElementById("lang-toggle").textContent = dict.toggleBtn;
+        document.getElementById("sec-summary-title").textContent = dict.secSummaryTitle;
+        document.getElementById("summary-text").textContent = dict.summaryText;
+        document.getElementById("availability-label").textContent = dict.availabilityLabel;
+        document.getElementById("availability-val").textContent = dict.availabilityVal;
+        document.getElementById("sec-edu-title").textContent = dict.secEduTitle;
+        document.getElementById("edu-degree").textContent = dict.eduDegree;
+        document.getElementById("edu-period").textContent = dict.eduPeriod;
+        document.getElementById("edu-inst").textContent = dict.eduInst;
+        document.getElementById("sec-training-title").textContent = dict.secTrainingTitle;
+        document.getElementById("training-role").textContent = dict.trainingRole;
+        document.getElementById("training-date").textContent = dict.trainingDate;
+        document.getElementById("training-inst").textContent = dict.trainingInst;
+        document.getElementById("training-b1").textContent = dict.trainingB1;
+        document.getElementById("sec-exp-title").textContent = dict.secExpTitle;
+        document.getElementById("exp1-role").textContent = dict.exp1Role;
+        document.getElementById("exp1-loc").textContent = dict.exp1Loc;
+        document.getElementById("exp1-org").textContent = dict.exp1Org;
+        document.getElementById("exp1-b1").textContent = dict.exp1B1;
+        document.getElementById("exp1-b2").textContent = dict.exp1B2;
+        document.getElementById("exp2-role").textContent = dict.exp2Role;
+        document.getElementById("exp2-loc").textContent = dict.exp2Loc;
+        document.getElementById("exp2-org").textContent = dict.exp2Org;
+        document.getElementById("exp2-b1").textContent = dict.exp2B1;
+        document.getElementById("exp2-b2").textContent = dict.exp2B2;
+        document.getElementById("exp2-b3").textContent = dict.exp2B3;
+        document.getElementById("sec-skills-title").textContent = dict.secSkillsTitle;
+        document.getElementById("skill1-label").textContent = dict.skill1Label;
+        document.getElementById("skill1-val").textContent = dict.skill1Val;
+        document.getElementById("skill2-label").textContent = dict.skill2Label;
+        document.getElementById("skill2-val").textContent = dict.skill2Val;
+        document.getElementById("skill3-label").textContent = dict.skill3Label;
+        document.getElementById("skill3-val").textContent = dict.skill3Val;
+        document.getElementById("sec-projects-title").textContent = dict.secProjectsTitle;
+        document.getElementById("projects-intro").textContent = dict.projectsIntro;
+        document.getElementById("proj1-title").textContent = dict.proj1Title;
+        document.getElementById("proj1-desc").textContent = dict.proj1Desc;
+        document.getElementById("proj1-link").textContent = dict.proj1Link;
+        document.getElementById("proj2-title").textContent = dict.proj2Title;
+        document.getElementById("proj2-desc").textContent = dict.proj2Desc;
+        document.getElementById("proj2-link").textContent = dict.proj2Link;
+        document.getElementById("btn-print").textContent = dict.btnPrint;
+    }
+
+    function toggleLanguage() {
+        currentLang = currentLang === "es" ? "en" : "es";
+        applyTexts(currentLang === "en" ? translations.en : spanishDefaults);
+    }
+</script>
+
+</body>
+</html>
