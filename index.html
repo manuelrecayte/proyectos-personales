@@ -242,8 +242,12 @@
 
     <header>
         <h1>Manuel Recayte</h1>
-        <div class="subtitle">Montevideo, Uruguay | +598 95 100 155 | manuelrecayte@gmail.com | github.com/manuelrecayte</div>
+        <div class="subtitle" id="header-subtitle">Estudiante de Licenciatura en Estadística</div>
         <div class="contact-info">
+            <span id="contact-loc">Montevideo, Uruguay</span>
+            <span>|</span>
+            <span>+598 95 100 155</span>
+            <span>|</span>
             <a href="mailto:manuelrecayte@gmail.com">manuelrecayte@gmail.com</a>
             <span>|</span>
             <a href="https://github.com/manuelrecayte" target="_blank" rel="noopener noreferrer">github.com/manuelrecayte</a>
@@ -353,6 +357,8 @@
             htmlLang: "en",
             pageTitle: "Manuel Recayte - CV & Portfolio",
             toggleBtn: "Español",
+            headerSubtitle: "B.Sc. Student in Statistics",
+            contactLoc: "Montevideo, Uruguay",
             secSummaryTitle: "Professional Summary",
             summaryText: "Third-year Bachelor of Science student in Statistics at Universidad de la República (UDELAR), with strong foundations in quantitative analysis, programming, and descriptive and predictive statistical modeling. Experienced in university mathematics tutoring as well as public-facing service, administrative workflows, and information systems management in the public sector. Proactive, detail-oriented, and collaborative team player.",
             availabilityLabel: "Availability:",
@@ -401,6 +407,8 @@
         htmlLang: "es",
         pageTitle: "Manuel Recayte - CV & Portafolio",
         toggleBtn: "English",
+        headerSubtitle: "Estudiante de Licenciatura en Estadística",
+        contactLoc: "Montevideo, Uruguay",
         secSummaryTitle: "Perfil Profesional",
         summaryText: document.getElementById("summary-text").textContent.trim(),
         availabilityLabel: "Disponibilidad:",
@@ -450,6 +458,8 @@
         document.documentElement.lang = dict.htmlLang;
         document.getElementById("page-title").textContent = dict.pageTitle;
         document.getElementById("lang-toggle").textContent = dict.toggleBtn;
+        document.getElementById("header-subtitle").textContent = dict.headerSubtitle;
+        document.getElementById("contact-loc").textContent = dict.contactLoc;
         document.getElementById("sec-summary-title").textContent = dict.secSummaryTitle;
         document.getElementById("summary-text").textContent = dict.summaryText;
         document.getElementById("availability-label").textContent = dict.availabilityLabel;
