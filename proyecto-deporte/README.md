@@ -26,12 +26,12 @@ renv::restore()
 La restauración de paquetes requiere acceso a internet. Este procedimiento permite reconstruir el entorno de dependencias utilizado en el proyecto.
 
 ## Ejecución completa
+Para la ejecucion completa simplemente:
 
 ```r
 source("scripts/ejecutar_todo.R", encoding = "UTF-8")
 ```
 
-El análisis utiliza la metodología original del informe: la separación máxima entre el inicio del desmarque y el inicio de su control es de 180000 frames (300 minutos a 10 Hz). En esta muestra, ello equivale a permitir controles de cualquier instante del mismo período, sujetos a los restantes criterios de emparejamiento.
 Para repetir únicamente la generación de espacios, una vez completado el cálculo de Voronoi y conservadas sus salidas:
 
 ```r
