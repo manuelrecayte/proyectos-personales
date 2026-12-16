@@ -39,9 +39,9 @@ Para reproducir el PDF original usar `historico`; si el informe definitivo usa r
 | Script | Función |
 |---|---|
 | 00_instalar_paquetes.R | Instala dependencias si no se restaura renv. |
-| 00_config.R | Rutas relativas, parámetros y verificación de integridad. |
-| funciones_comunes.R | Lectura de datos (incluido gzip) y funciones reutilizables. |
-| 01_verificar_datos.R | Verifica los 29 archivos locales y permite al autor importar una sola vez. |
+| 00_config.R | Rutas, parámetros. |
+| funciones_comunes.R | Lectura de datos (incluido gzip) y funciones. |
+| 01_verificar_datos.R | Verifica los 29 archivos locales y permite importar una sola vez. |
 | 02_eda.R | Análisis exploratorio. |
 | 03_voronoi.R | Superficies clásica y de Apolonio. |
 | 04_generacion_espacios.R | Emparejamiento y beneficiarios. Requiere 03. |
@@ -55,11 +55,11 @@ Para reproducir el PDF original usar `historico`; si el informe definitivo usa r
 - `resultados/voronoi/generacion_espacios_corregido/` o `generacion_espacios_historico/`: contrastes y mapa de beneficiarios.
 - `reproducibilidad/`: comparación y versiones de R y paquetes (`sessionInfo`).
 
-Estas carpetas son regenerables y no se versionan por defecto. No se requiere un `.RData` previo.
+ No se requiere un `.RData` previo.
 
 ## Preparación inicial (solo el autor, antes de publicar)
 
-Si se está preparando el repositorio por primera vez, importar los 29 insumos desde las copias originales mediante el siguiente procedimiento. Ejecutar una sola vez, desde la subcarpeta `proyecto-deporte/`. Si los datos y el manifest ya están presentes, omitir esta sección. Se esperan siete subcarpetas por ID con los cuatro archivos originales, y `matches.json` en la raíz de la carpeta de origen. También se aceptan archivos sueltos con los mismos nombres. No usar la propia carpeta `datos/` como origen.
+Si se está preparando el repositorio por primera vez, importar los 29 in desde las copias originales mediante el siguiente procedimiento. Ejecutar una sola vez, desde la subcarpeta `proyecto-deporte/`. Si los datos y el manifest ya están presentes, omitir esta sección. Se esperan siete subcarpetas por ID con los cuatro archivos originales, y `matches.json` en la raíz de la carpeta de origen. También se aceptan archivos sueltos con los mismos nombres. No usar la propia carpeta `datos/` como origen.
 
 ```r
 source("scripts/00_instalar_paquetes.R", encoding = "UTF-8")
