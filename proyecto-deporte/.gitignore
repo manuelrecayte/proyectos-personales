@@ -1,0 +1,15 @@
+# Archivos locales y resultados regenerables
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+.Renviron.*
+resultados/
+reproducibilidad/
+datos-preparacion-*/
+renv/library/
+renv/staging/
+renv/cache/
+# Evitar subir tracking descomprimido por accidente
+/datos/**/*.jsonl

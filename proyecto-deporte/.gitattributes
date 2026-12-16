@@ -1,0 +1,2 @@
+# Mantener los bytes exactos de los datos y el manifest en Windows/Linux/macOS.
+datos/** -text
