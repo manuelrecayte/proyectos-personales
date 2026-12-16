@@ -7,8 +7,8 @@ paso_v <- 10L                  # 1 Hz: un frame cada 10 frames originales
 minutos_min_v <- 315
 ventana_v <- 5L                # media de 5 velocidades consecutivas (0,5 s previos)
 vel_min_v <- 1                 # m/s: piso de ponderacion, no velocidad observada
-vel_max_v <- 12                # m/s: umbral EDA; no sustituir saltos por velocidades altas
-nx_v <- 54L; ny_v <- 34L        # aprox. 2 x 2 m; para sensibilidad: 108 y 68
+vel_max_v <- 12                # m/s: umbral EDA.
+nx_v <- 54L; ny_v <- 34L      
 salida_v <- file.path(carpeta_resultados, "voronoi")
 dir.create(salida_v, recursive = TRUE, showWarnings = FALSE)
 # Si se desea probar un solo partido, cambiar SOLO ids_procesar_v (no ids_v).
@@ -29,7 +29,7 @@ v_csv <- function(x, nombre, dir = salida_v) write_csv(x, file.path(dir, nombre)
 v_png <- function(g, nombre, dir = salida_v, ancho = 11, alto = 7) {
   ggsave(file.path(dir, nombre), g, width = ancho, height = alto, dpi = 180, bg = "white")
 }
-# 6.1 Seleccion por minutos reales acumulados (incluye descuento).
+#Seleccion por minutos reales acumulados (incluye descuento).
 meta_v <- setNames(map(ids_v, v_meta), ids_v)
 minutos_v <- map_dfr(ids_v, function(id) {
   meta_v[[id]]$jug %>% filter(es_auc) %>% mutate(match_id = id)
@@ -44,15 +44,15 @@ objetivos_v <- seleccion_v %>% filter(seleccionado)
 if (!nrow(objetivos_v)) stop("Ningun jugador alcanza el minimo de minutos.")
 print(objetivos_v, n = Inf)
 
-# 6.2 Grilla comun en coordenadas relativas; area real segun cancha de cada partido.
-# Ataque de Auckland hacia +x, ROTANDO a todos los jugadores juntos.
+#Grilla comun en coordenadas relativas; area real segun cancha de cada partido.
+# Ataque de Auckland hacia +x, rotando a todos los jugadores juntos.
 v_grilla <- function(L, W) {
   expand_grid(ix = seq_len(nx_v), iy = seq_len(ny_v)) %>%
     mutate(gx = (ix - .5)/nx_v - .5, gy = (iy - .5)/ny_v - .5,
            x = gx*L, y = gy*W, ofensiva = gx > 0)
 }
 
-# El minimo de d^2 equivale al minimo de d; el de d^2/w^2 al de d/w.
+
 # Primero clasico; luego Apolonio. No es un power diagram (ponderacion aditiva).
 v_asignar <- function(g, x, y, w) {
   d2 <- outer(g$x, x, "-")^2 + outer(g$y, y, "-")^2
@@ -80,7 +80,7 @@ v_cancha <- function(L, W) {
        coord_fixed(xlim=c(-L/2,L/2),ylim=c(-W/2,W/2),expand=FALSE))
 }
 
-# Fase y posesion, sin confundir minuto televisivo con frame.
+# Fase y posesion
 # Intervalos [inicio, fin), igual que EDA. Si hay fases solapadas, se avisa
 # y se excluyen frames con equipos de posesion incompatibles.
 v_fases <- function(frames, fases, m) {
@@ -102,7 +102,7 @@ v_fases <- function(frames, fases, m) {
     posesion %in% c(m$home,m$away) ~ "Sin posesion", TRUE ~ "Desconocida"))
 }
 
-# 6.3 Procesar partido: ambos modelos sobre los MISMOS frames.
+#Procesar partido: ambos modelos sobre los mismos frames.
 procesar_voronoi <- function(id) {
   message("\n===== VORONOI: ", id, " =====")
   m <- meta_v[[id]]; L <- m$L; W <- m$W
@@ -129,12 +129,10 @@ procesar_voronoi <- function(id) {
            v0=if_else(coalesce(frame-lag(frame)==1L & coord_ok & lag(coord_ok),FALSE),
                       fps_v*sqrt((x-lag(x))^2+(y-lag(y))^2),NA_real_),
            v0=if_else(is.finite(v0)&v0<=vel_max_v,v0,NA_real_),
-           # Ventana retrospectiva: cinco intervalos sin huecos ni saltos anormales.
            v_suave= Reduce(`+`,lapply(0:(ventana_v-1L),function(k) dplyr::lag(v0,n=k)))/ventana_v,
            peso=pmax(vel_min_v,v_suave)) %>% ungroup() %>%
     inner_join(candidatos,by=c("period","frame"))
   rm(raw,esperados,p); gc(verbose=FALSE)
-  # Misma muestra: completa, en fase, posesion no ambigua, pesos finitos.
   # No es necesario que sean exactamente 22 si hubo expulsion; se respeta planilla.
   control <- d %>% group_by(period,frame) %>% summarise(
     n_auc=sum(team_id==id_auc_v),n_rival=sum(team_id!=id_auc_v),
@@ -215,7 +213,6 @@ procesar_voronoi <- function(id) {
   stopifnot(max(abs(areas$delta_area-(areas$gana_comp+areas$gana_rival-areas$pierde_comp-areas$pierde_rival)))<1e-7)
   eq <- bind_rows(equipo_f)
   v_csv(areas,"02_areas_jugador_frame.csv",dir); v_csv(eq,"03_areas_equipo_frame.csv",dir)
-  # Ejemplo comun, elegido mecanicamente (frame central de los elegibles).
   z <- ejemplo$z
   # Colores por jugador con distinta familia por equipo; fronteras de celdas visibles.
   pal <- setNames(character(nrow(z)),as.character(z$player_id))
@@ -238,8 +235,7 @@ procesar_voronoi <- function(id) {
        cobertura=cobertura,mc=mc,ma=ma,denom=denom)
 }
 
-# 6.4 Ejecucion: no oculta errores ni produce un agregado de siete incompleto.
-# Cada partido deja sus archivos guardados antes de pasar al siguiente.
+
 res_v <- list()
 for (id in ids_procesar_v) {
   res_v[[id]] <- procesar_voronoi(id)
@@ -255,7 +251,7 @@ v_csv(control_v,"00_control_frames.csv"); v_csv(cobertura_v,"00_cobertura_jugado
 v_csv(tibble(fps=fps_v,paso=paso_v,ventana=ventana_v,vel_min=vel_min_v,vel_max=vel_max_v,
              nx=nx_v,ny=ny_v,revision=sha_datos,manifest_md5=unname(tools::md5sum(archivo_manifest)),partidos=paste(ids_procesar_v,collapse=",")),"00_parametros.csv")
 
-# 6.5 Resumen individual: cada frame usado pesa lo mismo (no media de medias).
+#Resumen individual: cada frame usado pesa lo mismo (no media de medias).
 # General y por posesion, por partido y total.
 long_v <- bind_rows(areas_v, mutate(areas_v,contexto="General")) %>%
   pivot_longer(cols=c(area_clasico,area_apolonio),names_to="modelo",values_to="area") %>%
@@ -287,7 +283,7 @@ res_eq <- bind_rows(equipo_v,mutate(equipo_v,contexto="General")) %>%
   group_by(contexto) %>% summarise(n_frames=n(),pct_clasico=mean(pct_clasico),pct_apolonio=mean(pct_apolonio),.groups="drop")
 v_csv(res_eq,"00_dominancia_equipo.csv")
 
-# 6.6 Graficos generales: ranking, dispersion y contexto, y diferencia pareada.
+#Graficos generales: ranking, dispersion y contexto, y diferencia de pares.
 for (mod in c("clasico","apolonio")) {
   tab <- resumen_v %>% filter(contexto=="General",modelo==mod)
   fig <- ggplot(tab,aes(area_media,reorder(nombre,area_media))) +
@@ -332,7 +328,7 @@ for (id in ids_procesar_v) {
   v_png(fig,"05_evolucion_jugadores.png",file.path(salida_v,paste0("Analisis_",id)),ancho=14,alto=10)
 }
 
-# 6.7 Mapas de frecuencia de dominancia (NO son mapas de posicion del jugador).
+#Mapas de frecuencia de dominancia.
 # Agregacion en cancha relativa comun, representada en 105 x 68 m.
 # Denominador por jugador: solo frames en los que estaba presente y fueron usados.
 mc_v <- Reduce(`+`,map(res_v,"mc")); ma_v <- Reduce(`+`,map(res_v,"ma")); den_v <- Reduce(`+`,map(res_v,"denom"))

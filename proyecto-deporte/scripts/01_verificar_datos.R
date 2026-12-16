@@ -1,5 +1,4 @@
 # Desde la raiz. Los lectores solo verifican los datos ya incluidos en el repositorio.
-# El autor puede importarlos UNA SOLA VEZ con AUCKLAND_ORIGEN_DATOS (ver README).
 source("scripts/00_config.R", encoding="UTF-8", local=TRUE)
 
 comprimir_tracking <- function(origen, destino) {

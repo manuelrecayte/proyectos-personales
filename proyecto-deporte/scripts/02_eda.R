@@ -50,8 +50,7 @@ salvar_grafico <- function(g, archivo, ancho = 12, alto = 7) {
   invisible(g)
 }
 
-# sf no es necesario para la grilla rectangular, pero se conserva en las
-# librerias iniciales para futuras operaciones geometricas de Voronoi.
+
 dibujar_cancha <- function(L, W) {
   circulo <- tibble(
     x = 9.15*cos(seq(0, 2*pi, length.out = 200)),
@@ -77,7 +76,7 @@ dibujar_cancha <- function(L, W) {
 }
 
 # Metadatos anidados: simplifyVector=FALSE solo para interpretar con seguridad
-# las secuencias (las versiones antiguas pueden carecer de 'sequences').
+# las secuencias (las versiones antiguas pueden no tener 'sequences').
 extraer_metadatos <- function(meta) {
   
   jugadores <- tibble(
@@ -266,7 +265,7 @@ extraer_tracklets <- function(datos) {
               .groups = "drop")
 }
 
-# Una fase solo se define cuando el balon esta en juego (SkillCorner).
+# Una fase solo se define cuando el balon esta en juego (definido por SkillCorner).
 # Se usa [frame_start,frame_end) para evitar duplicar limites compartidos.
 marcar_fases <- function(frames, fases) {
   fases <- fases %>%
@@ -282,8 +281,7 @@ marcar_fases <- function(frames, fases) {
     }) %>% ungroup()
 }
 
-# Encuentra la interrupcion mas cercana SOLO en las columnas pertinentes de
-# player_possession (no confunde cada fila de passing_option con una interrupcion).
+
 interrupciones_eventos <- function(eventos) {
   ep <- eventos %>% filter(event_type == "player_possession")
   bind_rows(
@@ -440,9 +438,8 @@ procesar_partido <- function(id) {
     n_vel_balon_DD_anom = sum(vel_anomala & transicion == "D-D"),
     vel_max_balon_kmh = max_seguro(vel_kmh), .groups = "drop")
 
-  # --------------------------------------------------------------------------
-  # A. CALIDAD: velocidades, huecos (tracklets) y anomalias temporales.
-  # --------------------------------------------------------------------------
+ 
+  #CALIDAD: velocidades, huecos (tracklets) y anomalias temporales.
   tracklets <- extraer_tracklets(datos)
   resumen_tracklets <- tracklets %>% summarise(
     n_tracklets_rotos = n(),
@@ -480,9 +477,9 @@ procesar_partido <- function(id) {
     paste0(id, "_alertas_vel_balon.csv"))
   salvar_tabla(tracklets, paste0(id, "_tracklets_rotos.csv"))
 
-  # --------------------------------------------------------------------------
-  # B. DISPONIBILIDAD Y DETECCION POR FRAME, POR EQUIPO Y POR MINUTO.
-  # --------------------------------------------------------------------------
+
+  #  DISPONIBILIDAD Y DETECCION POR FRAME, POR EQUIPO Y POR MINUTO.
+
   deteccion_frame <- datos %>% group_by(match_id, period, frame, equipo, team_id) %>%
     summarise(n_esperados = n(), n_registrados = sum(registro_disponible),
               n_con_coords = sum(tiene_coords),
@@ -583,8 +580,8 @@ procesar_partido <- function(id) {
   pausas <- contexto_huecos(pausas, fases, interrupciones)
   salvar_tabla(pausas, paste0(id, "_intervalos_sin_fase_pausas.csv"))
 
-  # Cronologia observacional de interrupciones y menciones de goles.
-  # 'goal_for'/'goal_against' son relativos al evento, no a Auckland.
+  # observamos en el tiempo interrupciones y menciones de goles.
+  # 'goal_for'/'goal_against' 
   cronologia <- interrupciones %>%
     left_join(frames %>% select(period, frame, tiempo_seg) %>%
                 rename(frame_ref = frame), by = c("period", "frame_ref")) %>%
@@ -605,7 +602,7 @@ procesar_partido <- function(id) {
     pct_0det_fuera_fase = porc(sum(sin_deteccion_global & !en_fase, na.rm = TRUE),
                                sum(!en_fase, na.rm = TRUE)),
     .groups = "drop")
-  # Cruce de probabilidad descriptiva de deteccion con presencia/ausencia de fase.
+  
   fase_det <- global %>% group_by(match_id, en_fase) %>%
     summarise(n_frames = n(), n_esperados = sum(n_esperados),
               n_detectados = sum(n_detectados),
@@ -654,9 +651,8 @@ procesar_partido <- function(id) {
     theme_minimal()
   salvar_grafico(g, paste0(id, "_huecos_globales_serie_1s.png"), 12, 6)
 
-  # --------------------------------------------------------------------------
-  # C. PRESENCIA, CONTEXTO TEMPORAL, ROLES Y SESGOS DE MUESTREO ESPACIAL.
-  # --------------------------------------------------------------------------
+
+  # PRESENCIA, CONTEXTO TEMPORAL, ROLES Y SESGOS DE MUESTREO ESPACIAL.
   # Metadatos de goles: no se inventan minutos de gol sin eventos de goles.
   # Para verificar inicio y fin de cada periodo, se comparan los frames del
   # fichero con los periodos declarados en match.json.
@@ -671,8 +667,7 @@ procesar_partido <- function(id) {
            diferencia_fin_frames = (fin_exclusivo-1L) - ultimo_frame_observado)
   salvar_tabla(extremos_periodo, paste0(id, "_alineacion_periodos.csv"))
 
-  # En algunos encuentros hay 21 jugadores si hubo expulsion; se registra
-  # primero el numero ESPERADO en la planilla y luego los que tienen coords.
+
   distribucion_presencia <- deteccion_frame %>%
     group_by(match_id, equipo, n_esperados, n_registrados, n_con_coords) %>%
     summarise(n_frames = n(), .groups = "drop") %>%
@@ -704,7 +699,7 @@ procesar_partido <- function(id) {
            y_ataque = if_else(ataque_derecha, y, -y))
 
   # Submuestreo sistematico a 1 Hz: evita que el mapa dependa de 10 registros
-  # casi identicos por segundo y reduce el costo de memoria.
+  # casi identicos por segundo y reduce el costo.
   espacial <- datos %>% filter(frame %% fps_nominal == 0,
                               tiene_coords, !fuera_cancha,
                               estado %in% c("Detectado", "Extrapolado"))
@@ -747,8 +742,7 @@ procesar_partido <- function(id) {
     theme_minimal()
   salvar_grafico(g, paste0(id, "_mapa_prob_deteccion_zona.png"), 12, 8)
 
-  # Descripcion, NO validacion automatica estricta de posicion nominal:
-  # los jugadores cambian de rol durante una jugada.
+
   posiciones <- espacial %>% filter(estado == "Detectado") %>%
     group_by(match_id, equipo, player_id, nombre, grupo_tactico, posicion) %>%
     summarise(n_detectados_1Hz = n(),
@@ -789,7 +783,7 @@ procesar_partido <- function(id) {
     theme_minimal()
   salvar_grafico(g, paste0(id, "_mapa_roles_auckland.png"), 12, 8)
 
-  # Trayectorias AGREGADAS por jugador: punto medio cada 15 segundos de juego.
+  # Trayectorias agregadas por jugador: punto medio cada 15 segundos de juego.
   # No unir huecos ni extrapolaciones: segmentos separados si falta >30 segundos.
   trayectorias <- espacial %>% filter(es_auckland, estado == "Detectado") %>%
     mutate(bloque_15s = floor(tiempo_seg/15)) %>%
@@ -836,7 +830,7 @@ procesar_partido <- function(id) {
          colour = "Equipo") + theme_minimal()
   salvar_grafico(g, paste0(id, "_deteccion_distancia_balon.png"), 10, 6)
 
-  # Criterios preparatorios para Voronoi: SOLO diagnostico de elegibilidad.
+  # Criterios preparatorios para Voronoi: solo diagnostico de elegibilidad.
   # No afirmar aun que 50% de deteccion es suficiente para inferencia tactica.
   elegibilidad <- deteccion_frame %>% group_by(match_id, period, frame) %>%
     summarise(n_equipos = n_distinct(team_id),
@@ -867,12 +861,9 @@ procesar_partido <- function(id) {
        posiciones = posiciones)
 }
 
-# ==============================================================================
-# 5. EJECUCION DE LOS SIETE PARTIDOS, CON RESULTADOS CONSOLIDADOS
-# ==============================================================================
-# Se procesan los 7 IDs aunque esta conversacion no tenga todos los archivos.
-# El bloque inicial los descargara desde el repositorio si se ejecuta online.
-# Se usa tryCatch por partido para que una ausencia puntual no borre lo anterior.
+
+# 5. EJECUCION DE LOS SIETE PARTIDOS, CON RESULTADOS 
+# Se procesan los 7 IDs.
 resultados <- list()
 fallos <- tibble(match_id = character(), detalle = character())
 for (id in ids_interes) {
@@ -903,7 +894,6 @@ salvar_tabla(resumen_fases_7, "00_resumen_deteccion_en_fases_7_partidos.csv")
 salvar_tabla(resumen_voronoi_7, "00_resumen_elegibilidad_voronoi_7_partidos.csv")
 salvar_tabla(posiciones_7, "00_resumen_posiciones_jugadores_7_partidos.csv")
 
-# Tabla panoramica mas corta y directamente util para el texto del informe.
 tabla_sintesis_7 <- resumen_calidad_7 %>%
   left_join(resumen_huecos_7 %>%
               select(match_id, n_intervalos_0det, segundos_totales_0det,
@@ -963,9 +953,7 @@ message("\nFIN: tablas y figuras en ", salida)
 # resumen_voronoi_7, posiciones_7. La funcion cargar_partido() permanece.
 
 
-# ==============================================================================
 # DETECCION SEGUN DISTANCIA AL BALON - SIETE PARTIDOS
-# ==============================================================================
 
 ids_interes <- c(
   "2017461", "2015213", "2007721",

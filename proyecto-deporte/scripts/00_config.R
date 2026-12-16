@@ -1,4 +1,4 @@
-# Ejecutar desde la raíz de este proyecto. No depende del Global Environment previo.
+# Ejecutar desde la raíz de este proyecto para que no dependa del Global Environment previo.
 if (getRversion() < "4.1.0") stop("Se requiere R >= 4.1.0")
 paquetes <- c("readr", "jsonlite", "dplyr", "tidyr", "purrr", "ggplot2", "scales")
 faltan <- paquetes[!vapply(paquetes, requireNamespace, logical(1), quietly=TRUE)]
@@ -15,8 +15,8 @@ ids_interes <- c("2017461", "2015213", "2007721", "1996436", "1986691", "1899585
 id_auckland <- 4177L
 id_auc_v <- id_auckland
 fps_nominal <- 10L
-modo_ge <- Sys.getenv("AUCKLAND_MODO_GE", unset="corregido")
-if (!modo_ge %in% c("corregido", "historico")) stop("AUCKLAND_MODO_GE debe ser corregido o historico")
+# Etiqueta fija para conservar los nombres de las salidas originales.
+modo_ge <- "historico"
 archivo_manifest <- file.path(carpeta_destino,"manifest.csv")
 sufijos_datos <- c("_match.json", "_dynamic_events.csv", "_phases_of_play.csv", "_tracking_extrapolated.jsonl.gz")
 archivos_esperados <- c("matches.json", unlist(lapply(ids_interes, function(id) paste(id,paste0(id,sufijos_datos),sep="/"))))

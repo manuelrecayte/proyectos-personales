@@ -42,7 +42,9 @@ radio_ge <- 25       # distancia maxima entre posiciones iniciales (m)
 area_c_ge <- 400     # diferencia maxima inicial de area propia clasica (m2)
 area_a_ge <- 1000     # idem Apolonio
 area_equipo_ge <- 1250 # diferencia maxima inicial de area colectiva en cada modelo
-ventana_control_ge <- if (modo_ge=="historico") 30*60*100 else 15*60*fps_nominal # historico: 300 min; corregido: +/-15 min
+# Limite original: 180000 frames / 10 Hz = 300 min.
+# En la muestra equivale a buscar controles en todo el mismo periodo.
+ventana_control_ge <- 180000L
 save_ge <- function(x,n) write_csv(x,file.path(salida_ge,n),na='')
 plot_ge <- function(g,n) ggsave(file.path(salida_ge,n),g,width=12,height=7,dpi=250,bg='white')
 # Solapamiento positivo de intervalos [inicio,fin) con [t,t+30).
